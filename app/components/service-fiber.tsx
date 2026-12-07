@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { FiberStroke } from "./fiber-stroke";
 import styles from "./service-fiber.module.css";
 
 export function ServiceFiber({ children }: { children: ReactNode }) {
@@ -65,14 +66,7 @@ export function ServiceFiber({ children }: { children: ReactNode }) {
     <div ref={sceneRef} className={styles.scene}>
       {children}
       <svg ref={fiberRef} className={styles.fiber} aria-hidden="true">
-        <path className={styles.track} />
-        {[styles.wave, styles.offsetWave].map((wave) => (
-          <g key={wave} className={wave}>
-            {[styles.tail, styles.trail, styles.head].map((layer) => (
-              <path key={layer} className={`${styles.pulse} ${layer}`} pathLength={1000} />
-            ))}
-          </g>
-        ))}
+        <FiberStroke />
       </svg>
     </div>
   );

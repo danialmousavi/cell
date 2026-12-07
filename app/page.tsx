@@ -1,3 +1,4 @@
+import { FaqIntro } from "./components/faq-intro";
 import { HomeHero } from "./components/home-hero";
 import { ServiceBenefits } from "./components/service-benefits";
 import { ServiceFiber } from "./components/service-fiber";
@@ -11,6 +12,7 @@ export default function Home() {
         <ServiceSelection />
         <ServiceBenefits />
       </ServiceFiber>
+      <FaqIntro />
     </main>
   );
 }
