@@ -124,19 +124,13 @@
   text-wrap: balance;
 }
 
-.endpoint {
-  position: absolute;
-  bottom: 0;
-  left: max(8%, calc((100% - 1150px) / 2 + 72px));
-}
-
 @media (width < 640px) {
-  .description {
-    font-size: 14px;
+  .benefits {
+    padding-inline: 12px;
   }
 
-  .endpoint {
-    left: 10px;
+  .description {
+    font-size: 14px;
   }
 }
 

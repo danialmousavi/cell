@@ -1,0 +1,135 @@
+.grid {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 1280px);
+  margin-block-start: clamp(10px, 1.3vw, 20px);
+  text-align: start;
+}
+
+.endpoint {
+  position: absolute;
+  top: 0;
+  left: clamp(16px, 5.75%, 74px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 556fr) minmax(0, 708fr);
+  gap: 16px;
+}
+
+.row:last-child {
+  grid-template-columns: minmax(0, 712fr) minmax(0, 556fr);
+  gap: 12px;
+}
+
+.slot {
+  display: grid;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slot {
+    overflow: clip;
+  }
+
+  .slot > .card {
+    translate: 0 calc((1 - var(--benefit-progress, 1)) * 100%);
+  }
+}
+
+.card {
+  --card-inset: clamp(20px, 2.25vw, 32px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 300px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 104px var(--card-inset) var(--card-inset);
+  overflow: clip;
+  border: 1px solid #1e1e1e;
+  border-radius: 24px;
+  background: #0c0c0c;
+}
+
+.card[data-dots]::before {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  height: 68%;
+  background:
+    radial-gradient(circle, #ffffff15 0.9px, transparent 1.55px) 0 0 / 8px 8px,
+    radial-gradient(circle, #ffffff08 0.65px, transparent 1.25px) 4px 4px / 8px 8px;
+  content: "";
+}
+
+.card[data-dots="top"]::before {
+  top: 0;
+  mask-image: radial-gradient(ellipse 120% 104% at 46% -14%, #000 15%, transparent 85%);
+}
+
+.card[data-dots="bottom"]::before {
+  bottom: 0;
+  mask-image: radial-gradient(ellipse 120% 98% at 60% 110%, #000 10%, transparent 82%);
+}
+
+.tick,
+.artwork {
+  position: absolute;
+  top: var(--card-inset);
+}
+
+.tick {
+  inset-inline-start: var(--card-inset);
+}
+
+.artwork {
+  z-index: -1;
+  inset-inline-end: var(--card-inset);
+  width: auto;
+  max-width: 54%;
+  height: clamp(88px, 13vw, 160px);
+  object-fit: contain;
+  object-position: left top;
+}
+
+.copy {
+  display: grid;
+  gap: 14px;
+}
+
+.copy h3 {
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.copy p {
+  color: #a4a4a4;
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 500;
+  line-height: 1.42;
+}
+
+@media (width < 640px) {
+  .row,
+  .row:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  .endpoint {
+    left: 18px;
+  }
+
+  .card {
+    min-height: 218px;
+  }
+}

@@ -1,4 +1,5 @@
 import { SectionIcon } from "./section-icon";
+import { ServiceBenefitCards } from "./service-benefit-cards";
 import styles from "./service-fiber.module.css";
 
 const letters = [
@@ -31,7 +32,7 @@ export function ServiceBenefits() {
       <p className={styles.description}>
         دات‌وان‌سل با رویکردی نوآورانه به خدمات ارتباطی، تجربه‌ای ساده، هوشمند و متناسب با نیازهای امروز شما ارائه می‌دهد.
       </p>
-      <span className={styles.endpoint} data-fiber-end aria-hidden="true" />
+      <ServiceBenefitCards />
     </section>
   );
 }
