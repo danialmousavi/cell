@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteCursor } from "./components/site-cursor";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import "./globals.css";
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" className="h-full antialiased">
       <body className="min-h-full">
+        <SiteCursor />
         <div className="site-container min-h-screen">
           <SiteHeader />
           {children}

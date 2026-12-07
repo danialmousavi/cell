@@ -1,0 +1,44 @@
+.layer {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ringPosition {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+}
+
+.ring {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #fe5000b8;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #fe500020;
+  transition: scale 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.dot {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.layer[data-interactive] .ring {
+  scale: 1.4;
+  border-color: var(--brand);
+  background: #fe500018;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :global(html[data-site-cursor]) .layer {
+    visibility: visible;
+  }
+}

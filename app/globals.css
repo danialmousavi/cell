@@ -115,6 +115,13 @@ body {
   font-family: "IRANYekanXFaNum", Arial, sans-serif;
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-site-cursor],
+  html[data-site-cursor] * {
+    cursor: none;
+  }
+}
+
 .site-container {
   width: min(calc(100% - 80px), 1600px);
   margin-inline: auto;
