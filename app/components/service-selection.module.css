@@ -1,0 +1,47 @@
+.section {
+  --section-icon-size: clamp(70px, 8.65cqi, 124px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  container-type: inline-size;
+  gap: clamp(14px, 1.7vw, 24px);
+  padding-block: clamp(14px, 1.65vw, 24px) clamp(30px, 3.2vw, 46px);
+  background: var(--background);
+}
+
+.marker {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.lines {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  inset-inline: 0;
+  width: min(78.2%, 1126px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.title {
+  max-width: calc(100% - 32px);
+  font-size: clamp(17px, 1.96cqi, 28px);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--brand);
+}
+
+@media (width < 640px) {
+  .lines {
+    width: calc(100% - 16px);
+  }
+}
