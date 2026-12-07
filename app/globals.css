@@ -102,6 +102,13 @@
   --font-sans: "IRANYekanXFaNum", Arial, sans-serif;
 }
 
+@media (forced-colors: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #595959 var(--background);
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -109,8 +116,28 @@ body {
 }
 
 .site-container {
-  width: min(calc(100% - 80px), 1280px);
+  width: min(calc(100% - 80px), 1600px);
   margin-inline: auto;
+}
+
+.site-container:has([data-home-hero]) {
+  --site-header-background: transparent;
+  background:
+    linear-gradient(
+      90deg,
+      var(--background),
+      transparent min(10%, 120px),
+      transparent max(90%, calc(100% - 120px)),
+      var(--background)
+    ),
+    linear-gradient(180deg, transparent 12%, var(--background) 83%),
+    linear-gradient(
+      115deg,
+      #000 5%, #151515 10%, #050505 14%, #111 21%, #070707 43%,
+      #191919 62%, #050505 73%, #131313 81%, #000 93%
+    );
+  background-size: 100% clamp(490px, 65vw, 810px);
+  background-repeat: no-repeat;
 }
 
 @media (max-width: 767px) {

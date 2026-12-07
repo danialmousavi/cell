@@ -3,7 +3,10 @@
   z-index: 20;
   height: 70px;
   border-bottom: 1px solid #1b1b1b;
-  background: radial-gradient(ellipse 32% 115% at 48% -8%, #171717 0%, #080808 44%, #030303 100%);
+  background: var(
+    --site-header-background,
+    radial-gradient(ellipse 32% 115% at 48% -8%, #171717 0%, #080808 44%, #030303 100%)
+  );
 }
 
 .headerInner {
@@ -177,6 +180,10 @@
     display: flex;
   }
 
+  .mobileBusinessLink {
+    font-size: clamp(12px, 1.6vw, 14px);
+  }
+
   .menuToggle {
     display: flex;
     align-items: center;
@@ -226,7 +233,7 @@
     justify-content: space-between;
     min-height: 44px;
     color: #e8e8e8;
-    font-size: 13px;
+    font-size: clamp(14px, 1.85vw, 16px);
   }
 
   .mobileNavLink + .mobileNavLink {
@@ -253,11 +260,5 @@
   .logoLink,
   .logoLink img {
     width: 40px;
-  }
-
-  .mobileBusinessLink {
-    height: 34px;
-    padding-inline: 10px;
-    font-size: 11px;
   }
 }
