@@ -6,7 +6,7 @@
   justify-items: center;
   container-type: inline-size;
   gap: clamp(14px, 1.7vw, 24px);
-  padding-block: clamp(14px, 1.65vw, 24px) clamp(30px, 3.2vw, 46px);
+  padding-block: clamp(14px, 1.65vw, 24px) clamp(18px, 2vw, 32px);
   background: var(--background);
 }
 

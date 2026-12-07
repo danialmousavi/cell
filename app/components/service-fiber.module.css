@@ -1,0 +1,147 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+}
+
+.fiber {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  fill: none;
+  pointer-events: none;
+}
+
+.track {
+  stroke: #202020;
+  stroke-width: 1.5px;
+}
+
+.wave {
+  --pulse-phase: 0s;
+}
+
+.offsetWave {
+  --pulse-phase: -2s;
+}
+
+.pulse {
+  stroke: var(--brand);
+  stroke-dasharray: var(--length) 1100px;
+  stroke-linecap: round;
+  animation: fiber-pulse 4s linear var(--pulse-phase) infinite;
+}
+
+.tail {
+  --length: 70px;
+  stroke-width: 1.6px;
+  opacity: 0.19;
+  filter: drop-shadow(0 0 3px var(--brand));
+}
+
+.trail {
+  --length: 46px;
+  stroke-width: 1.4px;
+  opacity: 0.49;
+}
+
+.head {
+  --length: 20px;
+  stroke-width: 1.5px;
+  opacity: 0.95;
+}
+
+@keyframes fiber-pulse {
+  from {
+    stroke-dashoffset: var(--length);
+  }
+
+  to {
+    stroke-dashoffset: calc(var(--length) - 1100px);
+  }
+}
+
+.benefits {
+  --section-icon-size: clamp(70px, 8.65vw, 124px);
+  --benefits-top: clamp(28px, 4vw, 64px);
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 1.65vw, 26px);
+  padding: var(--benefits-top) 24px clamp(36px, 3.2vw, 50px);
+  text-align: center;
+}
+
+.badge {
+  position: relative;
+}
+
+.letters {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--benefits-top) + var(--section-icon-size) / 2);
+  left: 50%;
+  display: grid;
+  width: min(100%, 730px);
+  gap: 5px;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 54% 60%, #000 26%, transparent 100%);
+  transform: translate(-50%, -50%);
+  color: #343434;
+  font: 10px/1.1 monospace;
+  letter-spacing: 0.48em;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.letters span:nth-child(even) {
+  opacity: 0.68;
+}
+
+.title {
+  font-size: clamp(19px, 2.15vw, 30px);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--brand);
+}
+
+.description {
+  max-width: 570px;
+  color: #a4a4a4;
+  font-family: "IRANSansXFaNum", "IRANYekanXFaNum", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.endpoint {
+  position: absolute;
+  bottom: 0;
+  left: max(8%, calc((100% - 1150px) / 2 + 72px));
+}
+
+@media (width < 640px) {
+  .description {
+    font-size: 14px;
+  }
+
+  .endpoint {
+    left: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}
