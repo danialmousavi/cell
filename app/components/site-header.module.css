@@ -1,0 +1,263 @@
+.header {
+  position: relative;
+  z-index: 20;
+  height: 70px;
+  border-bottom: 1px solid #1b1b1b;
+  background: radial-gradient(ellipse 32% 115% at 48% -8%, #171717 0%, #080808 44%, #030303 100%);
+}
+
+.headerInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: clamp(20px, 4.9vw, 56px);
+  gap: 18px;
+}
+
+.logoLink {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 48px;
+}
+
+.logoLink img {
+  width: 42px;
+  height: auto;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 30px);
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  color: #dedede;
+  font-size: 11px;
+  font-weight: 400;
+  transition: color 180ms ease;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: #fff;
+}
+
+.chevron {
+  opacity: 0.85;
+}
+
+.desktopActions,
+.mobileActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.businessLink,
+.loginLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: 10px;
+  padding-inline: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.businessLink {
+  background: #fe500014;
+  color: #fe5000;
+}
+
+.businessLink:hover,
+.businessLink:focus-visible {
+  background: #fe500028;
+}
+
+.loginLink {
+  gap: 5px;
+  border: 1px solid #242424;
+  background: linear-gradient(150deg, #202020, #141414);
+  color: #efefef;
+}
+
+.loginLink img {
+  width: 18px;
+  height: 18px;
+}
+
+.loginLink:hover,
+.loginLink:focus-visible {
+  border-color: #444;
+  background: #252525;
+}
+
+.mobileActions {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .headerInner {
+    gap: clamp(8px, calc(8vw - 74px), 40px);
+  }
+
+  .logoLink,
+  .logoLink img {
+    width: 56px;
+    height: 48px;
+  }
+
+  .desktopNav {
+    flex: none;
+    width: 497px;
+    height: 48px;
+    gap: 32px;
+  }
+
+  .navLink {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .desktopActions {
+    width: 268px;
+    height: 48px;
+    gap: 8px;
+  }
+
+  .desktopActions .businessLink,
+  .desktopActions .loginLink {
+    height: 48px;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .desktopActions .businessLink {
+    width: 121px;
+  }
+
+  .desktopActions .loginLink {
+    width: 139px;
+    gap: 8px;
+  }
+
+  .desktopActions .loginLink img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .headerInner {
+    justify-content: space-between;
+  }
+
+  .desktopNav,
+  .desktopActions {
+    display: none;
+  }
+
+  .mobileActions {
+    display: flex;
+  }
+
+  .menuToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #242424;
+    border-radius: 10px;
+    background: #191919;
+    color: #fff;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .menuToggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .closeIcon,
+  .mobileMenu[open] .menuIcon {
+    display: none;
+  }
+
+  .mobileMenu[open] .closeIcon {
+    display: block;
+  }
+
+  .mobilePanel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px 18px;
+    border: 1px solid #242424;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    background: #0c0c0c;
+    box-shadow: 0 18px 28px #0009;
+  }
+
+  .mobileNavLink,
+  .mobileLoginLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    color: #e8e8e8;
+    font-size: 13px;
+  }
+
+  .mobileNavLink + .mobileNavLink {
+    border-top: 1px solid #1b1b1b;
+  }
+
+  .mobileLoginLink {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+    border-top: 1px solid #242424;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 64px;
+  }
+
+  .headerInner {
+    padding-inline: 16px;
+  }
+
+  .logoLink,
+  .logoLink img {
+    width: 40px;
+  }
+
+  .mobileBusinessLink {
+    height: 34px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+}

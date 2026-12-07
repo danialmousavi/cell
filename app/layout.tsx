@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "./components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        <div className="site-container min-h-screen">
+          <SiteHeader />
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
