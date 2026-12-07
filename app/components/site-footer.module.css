@@ -1,0 +1,158 @@
+.footer {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 14px;
+  font-style: normal;
+}
+
+.address {
+  grid-column: 1 / -1;
+}
+
+.wordmark {
+  display: none;
+}
+
+.footer a:focus-visible {
+  outline: 1px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (width >= 900px) {
+  .links,
+  .contact,
+  .seals,
+  .legal {
+    position: absolute;
+    color: transparent;
+    font-size: 1.11cqi;
+  }
+
+  .links {
+    top: 12.1%;
+    right: 13.75%;
+    width: 21%;
+  }
+
+  .links ul {
+    margin-top: 1.05cqi;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.64cqi;
+  }
+
+  .contact {
+    top: 14.6%;
+    right: 36.88%;
+    width: 22.8%;
+    gap: 1.12cqi 2.8cqi;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .contact a,
+  .address p + p {
+    display: inline-block;
+    margin-top: 1cqi;
+  }
+
+  .seals {
+    top: 12.1%;
+    left: 13.75%;
+    width: 21.05%;
+    height: 27.84%;
+  }
+
+  .legal {
+    inset-inline: 6%;
+    top: 84%;
+    text-align: center;
+  }
+}
+
+@media (width < 900px) {
+  .footer {
+    display: grid;
+    gap: 28px;
+    padding: 32px clamp(16px, 5vw, 40px);
+    border-radius: 24px;
+    background: radial-gradient(ellipse 75% 55% at 50% 108%, #727272, #1a1a1a 52%, #000 100%);
+  }
+
+  .artwork {
+    display: none;
+  }
+
+  .links h2,
+  .contact p:first-child,
+  .legal {
+    color: #f5f5f5;
+  }
+
+  .links ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .contact a,
+  .address p + p {
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .seals {
+    justify-self: center;
+    width: min(100%, 303px);
+    aspect-ratio: 303 / 184;
+    background: url("/assets/Footer%20V2%20(1).svg") 17.414% 16.771% / 475.248% 359.239% no-repeat;
+  }
+
+  .wordmark {
+    display: block;
+    background: linear-gradient(90deg, #555, #c0c0c0 50%, #555);
+    background-clip: text;
+    color: transparent;
+    font: 700 clamp(38px, 11cqi, 93px) / 1 Arial, sans-serif;
+    letter-spacing: -0.055em;
+    text-align: center;
+  }
+
+  .legal {
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .legal strong {
+    color: var(--brand);
+  }
+}
+
+@media (width < 640px) {
+  .footer {
+    text-align: center;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
