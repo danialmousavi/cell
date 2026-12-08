@@ -148,6 +148,15 @@ body:has([data-home-hero]) {
 
 .site-container:has([data-home-hero]) {
   --page-inline-size: 100cqi;
+  --mountain-inline-size: min(calc(100% + clamp(32px, 9vw, 176px)), calc(var(--page-inline-size) - 8px));
+  --mountain-edge-fade: clamp(24px, 5vw, 96px);
+  --mountain-edge-mask: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--mountain-edge-fade),
+    #000 calc(100% - var(--mountain-edge-fade)),
+    transparent
+  );
   --site-header-background: transparent;
   position: relative;
   isolation: isolate;

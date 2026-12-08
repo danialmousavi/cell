@@ -75,10 +75,13 @@
   z-index: 2;
   top: 23.3cqi;
   bottom: 0;
-  width: var(--page-inline-size, 100%);
+  width: var(--mountain-inline-size, 100%);
   overflow: clip;
   pointer-events: none;
-  mask-image: linear-gradient(180deg, #000 calc(100% - 100% * var(--mountain-fade-length)), transparent);
+  mask-image:
+    var(--mountain-edge-mask, linear-gradient(#000, #000)),
+    linear-gradient(180deg, #000 calc(100% - 100% * var(--mountain-fade-length)), transparent);
+  mask-composite: intersect;
 }
 
 .mountain img {
