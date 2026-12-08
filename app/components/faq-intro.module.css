@@ -1,6 +1,7 @@
 .section {
   --section-icon-size: clamp(82px, 9.45cqi, 136px);
-  --section-icon-glyph-size: 52%;
+  --section-icon-glyph-size: 64%;
+  --section-icon-glyph-offset-y: 12.5%;
   position: relative;
   isolation: isolate;
   display: grid;

@@ -30,4 +30,5 @@
 .tile img {
   width: var(--section-icon-glyph-size, 45%);
   height: auto;
+  translate: 0 var(--section-icon-glyph-offset-y, 0px);
 }
