@@ -1,4 +1,3 @@
-import { ServiceCardScroll } from "./service-card-scroll";
 import { ServiceCard } from "./service-card";
 import { SectionIcon } from "./section-icon";
 import styles from "./service-selection.module.css";
@@ -31,11 +30,13 @@ export function ServiceSelection() {
       <h2 id="service-selection-title" className={styles.title}>
         سرویسی <span>متناسب با نیاز خود</span> انتخاب کنید
       </h2>
-      <ServiceCardScroll>
+      <div className={styles.cards}>
         {services.map((service) => (
-          <ServiceCard key={service.kind} {...service} />
+          <div className={styles.cardSlot} data-card-slot key={service.kind}>
+            <ServiceCard {...service} />
+          </div>
         ))}
-      </ServiceCardScroll>
+      </div>
     </section>
   );
 }
