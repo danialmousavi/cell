@@ -13,12 +13,14 @@ function easeProgress(progress: number) {
 
 export function ServiceCardScroll({ children }: { children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
+    const stage = stageRef.current;
     const grid = gridRef.current;
-    if (!track || !grid) return;
+    if (!track || !stage || !grid) return;
 
     const slots = Array.from(grid.querySelectorAll<HTMLElement>(":scope > [data-card-slot]"));
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,7 +32,7 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
 
     function update(now = performance.now()) {
       frame = 0;
-      if (!track || !grid) return;
+      if (!track || !stage || !grid) return;
 
       if (motionPreference.matches) {
         delete track.dataset.scrollMotion;
@@ -40,6 +42,7 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
 
       track.dataset.scrollMotion = "true";
       const gridStyle = getComputedStyle(grid);
+      const stageStyle = getComputedStyle(stage);
       const trackTop = track.getBoundingClientRect().top;
       const viewport = document.documentElement.clientHeight;
       const remainingScroll = document.documentElement.scrollHeight - viewport - window.scrollY;
@@ -63,9 +66,9 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
         slot.style.setProperty("--card-progress", String(progress));
       }
 
-      if (gridStyle.position === "sticky") {
-        const pinTop = parseFloat(gridStyle.top);
-        const stageHeight = grid.offsetHeight;
+      if (stageStyle.position === "sticky") {
+        const pinTop = parseFloat(stageStyle.top);
+        const stageHeight = stage.clientHeight;
         const travel = track.offsetHeight - stageHeight;
         const lead = 150;
         const overlap = 0.16;
@@ -148,12 +151,14 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
 
   return (
     <div ref={trackRef} className={styles.cardTrack}>
-      <div ref={gridRef} className={styles.cards}>
-        {Children.toArray(children).map((child, index) => (
-          <div className={styles.cardSlot} data-card-slot key={index}>
-            {child}
-          </div>
-        ))}
+      <div ref={stageRef} className={styles.cardStage}>
+        <div ref={gridRef} className={styles.cards}>
+          {Children.toArray(children).map((child, index) => (
+            <div className={styles.cardSlot} data-card-slot key={index}>
+              {child}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

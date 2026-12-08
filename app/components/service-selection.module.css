@@ -82,8 +82,12 @@
 }
 
 @media (width >= 1024px) and (prefers-reduced-motion: no-preference) {
-  .cardTrack[data-scroll-motion] .cards {
-    overflow: clip;
+  .cardTrack[data-scroll-motion] {
+    overflow-anchor: none;
+  }
+
+  .cardTrack[data-scroll-motion] .cardStage > .cards {
+    overflow: hidden;
   }
 
   .cardTrack[data-scroll-motion] .cardSlot {
@@ -91,7 +95,8 @@
   }
 
   .cardTrack[data-scroll-motion] .cardSlot > article {
-    translate: 0 calc((1 - var(--card-progress, 1)) * 120px);
+    translate: none;
+    transform: translateY(calc((1 - var(--card-progress, 1)) * 120px));
   }
 }
 
@@ -102,15 +107,18 @@
     content: "";
   }
 
-  .cardTrack .cards {
+  .cardStage {
     position: sticky;
     top: 16px;
+  }
+
+  .cardStage > .cards {
     min-height: calc(100svh - 32px);
     align-content: center;
   }
 
   .cardTrack[data-scroll-motion] .cardSlot > article {
-    translate: 0 calc((1 - var(--card-progress, 1)) * var(--card-entry-distance, 100%));
+    transform: translateY(calc((1 - var(--card-progress, 1)) * var(--card-entry-distance, 100%)));
   }
 }
 
