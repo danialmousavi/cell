@@ -1,17 +1,32 @@
 .list {
   position: relative;
   display: grid;
-  width: min(65%, 860px);
+  width: min(72%, 960px);
   gap: clamp(10px, 1cqi, 14px);
   margin-block: clamp(26px, 3cqi, 44px) clamp(10px, 1.4cqi, 20px);
   text-align: start;
 }
 
 .item {
+  position: relative;
+  isolation: isolate;
   overflow: clip;
-  border: 1px solid #1e1e1e;
+  border: 1px solid #ffffff29;
   border-radius: clamp(17px, 1.8cqi, 24px);
-  background: #0c0c0c;
+  background: linear-gradient(155deg, #ffffff0d, #ffffff05 54%, #ffffff0a);
+  box-shadow: inset 0 1px 0 #ffffff08;
+  backdrop-filter: blur(4px);
+}
+
+.item::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/assets/page-grain.svg") repeat;
+  opacity: 0.13;
+  pointer-events: none;
+  content: "";
 }
 
 .question {

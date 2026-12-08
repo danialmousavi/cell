@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FooterArtwork } from "./footer-artwork";
 import styles from "./site-footer.module.css";
 
 const links = [
@@ -11,14 +11,6 @@ const links = [
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <Image
-        className={styles.artwork}
-        src="/assets/Footer%20V2%20(1).svg"
-        alt=""
-        width={1440}
-        height={661}
-      />
-
       <nav className={styles.links} aria-label="پیوندهای مرتبط">
         <h2>پیوندهای مرتبط</h2>
         <ul>
@@ -43,7 +35,7 @@ export function SiteFooter() {
         </div>
       </address>
 
-      <div className={styles.seals} role="img" aria-label="نشان‌های اعتبار و نماد تأیید دات وان" />
+      <FooterArtwork />
       <div className={styles.wordmark} dir="ltr" aria-hidden="true">Dot One Cell</div>
 
       <p className={styles.legal}>

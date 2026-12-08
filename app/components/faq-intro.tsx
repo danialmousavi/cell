@@ -17,10 +17,10 @@ export function FaqIntro() {
       <div className={styles.numberScene}>
         <Image
           className={styles.number}
-          src="/assets/Frame%202147227982.svg"
+          src="/assets/Subtitle.svg"
           alt="۰۹۹۹۷"
-          width={824}
-          height={229}
+          width={813}
+          height={309}
         />
       </div>
       <div className={styles.marker}>

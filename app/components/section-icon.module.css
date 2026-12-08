@@ -8,16 +8,16 @@
 
 .frame {
   width: var(--section-icon-size, 124px);
-  border: 1px solid #191919;
+  border: 1px solid #ffffff24;
   border-radius: 26%;
-  background: #040404;
+  background: #08080816;
 }
 
 .innerFrame {
   width: 80%;
-  border: 1px solid #2a2a2a;
+  border: 1px solid #ffffff30;
   border-radius: 27%;
-  background: #060606;
+  background: #08080825;
 }
 
 .tile {
@@ -28,6 +28,6 @@
 }
 
 .tile img {
-  width: 45%;
+  width: var(--section-icon-glyph-size, 45%);
   height: auto;
 }

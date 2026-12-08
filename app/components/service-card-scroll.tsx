@@ -69,9 +69,20 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
         const columns = gridStyle.gridTemplateColumns.split(" ").length;
         slots.forEach((slot, index) => {
           const top = gridTop + slot.offsetTop;
+          const latestEnd = top - remainingScroll + 8;
+
+          if (columns === 1) {
+            // Start the slide before the slot reaches the viewport so the card
+            // itself is already visible when its space scrolls into view.
+            const end = Math.max(viewport - 92, latestEnd);
+            const start = Math.max(end + 140, viewport + slot.offsetHeight * 1.25);
+            setProgress(slot, clampProgress((start - top) / (start - end)));
+            return;
+          }
+
           const stagger = (index % columns) * 75;
           // Settle before the bottom of the page, including on short viewports.
-          const end = Math.max(viewport * 0.48 - stagger, top - remainingScroll + 8);
+          const end = Math.max(viewport * 0.48 - stagger, latestEnd);
           const start = Math.max(end + 140, viewport * 0.94 - stagger);
           setProgress(slot, clampProgress((start - top) / (start - end)));
         });

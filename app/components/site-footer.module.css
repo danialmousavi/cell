@@ -1,5 +1,6 @@
 .footer {
   position: relative;
+  isolation: isolate;
   container-type: inline-size;
   width: min(100%, 1440px);
   margin-inline: auto;
@@ -8,7 +9,8 @@
   line-height: 1.65;
 }
 
-.artwork {
+.artwork,
+.artwork img {
   display: block;
   width: 100%;
   height: auto;
@@ -26,7 +28,11 @@
 }
 
 .wordmark {
-  display: none;
+  background: linear-gradient(90deg, #555, #c0c0c0 50%, #555);
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.055em;
+  text-align: center;
 }
 
 .footer a:focus-visible {
@@ -36,13 +42,35 @@
 }
 
 @media (width >= 900px) {
+  .footer {
+    aspect-ratio: 1440 / 661;
+  }
+
+  .footer:not(:has(.artwork[data-desktop-ready="true"])) {
+    border-radius: 24px;
+    background: radial-gradient(ellipse 75% 75% at 50% 110%, #727272, #1a1a1a88 52%, transparent 100%);
+  }
+
+  .artwork {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    visibility: hidden;
+  }
+
+  .artwork[data-desktop-ready="true"] {
+    visibility: visible;
+  }
+
   .links,
   .contact,
-  .seals,
   .legal {
     position: absolute;
-    color: transparent;
     font-size: 1.11cqi;
+  }
+
+  .footer:has(.artwork[data-desktop-ready="true"]) :is(.links, .contact, .legal) {
+    color: transparent;
   }
 
   .links {
@@ -75,11 +103,15 @@
     margin-top: 1cqi;
   }
 
-  .seals {
-    top: 12.1%;
-    left: 13.75%;
-    width: 21.05%;
-    height: 27.84%;
+  .wordmark {
+    position: absolute;
+    inset-inline: 0;
+    top: 49%;
+    font: 700 12.4cqi / 1 Arial, sans-serif;
+  }
+
+  .footer:has(.artwork[data-desktop-ready="true"]) .wordmark {
+    visibility: hidden;
   }
 
   .legal {
@@ -95,11 +127,7 @@
     gap: 28px;
     padding: 32px clamp(16px, 5vw, 40px);
     border-radius: 24px;
-    background: radial-gradient(ellipse 75% 55% at 50% 108%, #727272, #1a1a1a 52%, #000 100%);
-  }
-
-  .artwork {
-    display: none;
+    background: radial-gradient(ellipse 75% 55% at 50% 108%, #727272, #1a1a1a88 52%, transparent 100%);
   }
 
   .links h2,
@@ -120,21 +148,13 @@
     margin-top: 4px;
   }
 
-  .seals {
+  .artwork {
     justify-self: center;
     width: min(100%, 303px);
-    aspect-ratio: 303 / 184;
-    background: url("/assets/Footer%20V2%20(1).svg") 17.414% 16.771% / 475.248% 359.239% no-repeat;
   }
 
   .wordmark {
-    display: block;
-    background: linear-gradient(90deg, #555, #c0c0c0 50%, #555);
-    background-clip: text;
-    color: transparent;
     font: 700 clamp(38px, 11cqi, 93px) / 1 Arial, sans-serif;
-    letter-spacing: -0.055em;
-    text-align: center;
   }
 
   .legal {

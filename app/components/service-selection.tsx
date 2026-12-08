@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ServiceCardScroll } from "./service-card-scroll";
 import { ServiceCard } from "./service-card";
 import { SectionIcon } from "./section-icon";
@@ -28,16 +27,7 @@ const services = [
 export function ServiceSelection() {
   return (
     <section className={styles.section} aria-labelledby="service-selection-title">
-      <div className={styles.marker}>
-        <Image
-          className={styles.lines}
-          src="/assets/Vector%207977%20(1).svg"
-          alt=""
-          width={1126}
-          height={146}
-        />
-        <SectionIcon src="/assets/simcard-02.svg" />
-      </div>
+      <SectionIcon src="/assets/simcard-02.svg" />
       <h2 id="service-selection-title" className={styles.title}>
         سرویسی <span>متناسب با نیاز خود</span> انتخاب کنید
       </h2>

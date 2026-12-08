@@ -2,11 +2,23 @@
   position: relative;
   z-index: 20;
   height: 70px;
-  border-bottom: 1px solid #1b1b1b;
+  border-bottom: 1px solid transparent;
   background: var(
     --site-header-background,
     radial-gradient(ellipse 32% 115% at 48% -8%, #171717 0%, #080808 44%, #030303 100%)
   );
+}
+
+.header::after {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: max(100%, var(--page-inline-size, 0px));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffffff29 13%, #ffffff29 87%, transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+  content: "";
 }
 
 .headerInner {

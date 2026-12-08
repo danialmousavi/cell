@@ -1,22 +1,25 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { FiberStroke } from "./fiber-stroke";
 import styles from "./service-fiber.module.css";
 
 export function ServiceFiber({ children }: { children: ReactNode }) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const fiberRef = useRef<SVGSVGElement>(null);
+  const badgeCutoutRef = useRef<SVGRectElement>(null);
+  const maskId = useId();
 
   useEffect(() => {
     const scene = sceneRef.current;
     const fiber = fiberRef.current;
+    const badgeCutout = badgeCutoutRef.current;
     const cards = scene?.querySelectorAll("[data-card-slot]");
     const firstCard = cards?.[0];
     const lastCard = cards?.[cards.length - 1];
     const badge = scene?.querySelector("[data-fiber-badge]");
     const endpoint = scene?.querySelector("[data-fiber-end]");
-    if (!scene || !fiber || !firstCard || !lastCard || !badge || !endpoint) return;
+    if (!scene || !fiber || !firstCard || !lastCard || !badge || !endpoint || !badgeCutout) return;
 
     const paths = fiber.querySelectorAll("path");
     const stackedCards = window.matchMedia("(width < 640px)");
@@ -32,6 +35,12 @@ export function ServiceFiber({ children }: { children: ReactNode }) {
       const from = source.getBoundingClientRect();
       const center = badge.getBoundingClientRect();
       const end = endpoint.getBoundingClientRect();
+      if (badgeCutout) {
+        badgeCutout.x.baseVal.value = center.left - bounds.left;
+        badgeCutout.y.baseVal.value = center.top - bounds.top;
+        badgeCutout.width.baseVal.value = center.width;
+        badgeCutout.height.baseVal.value = center.height;
+      }
       const startX = Math.round(from.left + from.width / 2 - bounds.left);
       const startY = Math.round(from.bottom - bounds.top);
       const middleY = Math.round(center.top + center.height / 2 - bounds.top);
@@ -66,7 +75,15 @@ export function ServiceFiber({ children }: { children: ReactNode }) {
     <div ref={sceneRef} className={styles.scene}>
       {children}
       <svg ref={fiberRef} className={styles.fiber} aria-hidden="true">
-        <FiberStroke />
+        <defs>
+          <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+            <rect width="100%" height="100%" fill="white" />
+            <rect ref={badgeCutoutRef} fill="black" />
+          </mask>
+        </defs>
+        <g mask={`url(#${maskId})`}>
+          <FiberStroke />
+        </g>
       </svg>
     </div>
   );

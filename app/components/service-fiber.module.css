@@ -1,6 +1,7 @@
 .scene {
   position: relative;
   isolation: isolate;
+  display: flow-root;
 }
 
 .fiber {
@@ -15,8 +16,8 @@
 }
 
 .track {
-  stroke: #202020;
-  stroke-width: 1.5px;
+  stroke: #ffffff40;
+  stroke-width: 1.75px;
 }
 
 .wave {
@@ -36,21 +37,22 @@
 
 .tail {
   --length: 70px;
-  stroke-width: 1.6px;
-  opacity: 0.19;
-  filter: drop-shadow(0 0 3px var(--brand));
+  stroke-width: 2px;
+  opacity: 0.42;
+  filter: drop-shadow(0 0 4px var(--brand));
 }
 
 .trail {
   --length: 46px;
-  stroke-width: 1.4px;
-  opacity: 0.49;
+  stroke-width: 1.75px;
+  opacity: 0.72;
 }
 
 .head {
   --length: 20px;
-  stroke-width: 1.5px;
-  opacity: 0.95;
+  stroke: #ff803d;
+  stroke-width: 1.8px;
+  filter: drop-shadow(0 0 3px var(--brand));
 }
 
 @keyframes fiber-pulse {
