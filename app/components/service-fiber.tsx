@@ -25,27 +25,39 @@ export function ServiceFiber({ children }: { children: ReactNode }) {
     const stackedCards = window.matchMedia("(width < 640px)");
     let frame = 0;
     let previousPath = "";
+    let previousMask = "";
+    let previousHeight = 0;
 
     function update() {
       frame = 0;
-      if (!scene || !badge || !endpoint) return;
+      if (!scene || !fiber || !badge || !endpoint || !badgeCutout) return;
       const bounds = scene.getBoundingClientRect();
       const source = stackedCards.matches ? lastCard : firstCard;
       if (!source) return;
       const from = source.getBoundingClientRect();
       const center = badge.getBoundingClientRect();
       const end = endpoint.getBoundingClientRect();
-      if (badgeCutout) {
-        badgeCutout.x.baseVal.value = center.left - bounds.left;
-        badgeCutout.y.baseVal.value = center.top - bounds.top;
-        badgeCutout.width.baseVal.value = center.width;
-        badgeCutout.height.baseVal.value = center.height;
-      }
+      const maskX = center.left - bounds.left;
+      const maskY = center.top - bounds.top;
       const startX = Math.round(from.left + from.width / 2 - bounds.left);
       const startY = Math.round(from.bottom - bounds.top);
       const middleY = Math.round(center.top + center.height / 2 - bounds.top);
       const endX = Math.round(end.left - bounds.left);
       const endY = Math.round(end.top - bounds.top);
+      // Leave room for the pulse glow below the path endpoint.
+      const height = Math.min(bounds.height, endY + 24);
+      if (height !== previousHeight) {
+        previousHeight = height;
+        fiber.style.height = `${height}px`;
+      }
+      const mask = `${maskX} ${maskY} ${center.width} ${center.height}`;
+      if (mask !== previousMask) {
+        previousMask = mask;
+        badgeCutout.x.baseVal.value = maskX;
+        badgeCutout.y.baseVal.value = maskY;
+        badgeCutout.width.baseVal.value = center.width;
+        badgeCutout.height.baseVal.value = center.height;
+      }
       const radius = Math.max(0, Math.min(16, (middleY - startY) / 2, (startX - endX) / 2));
       const route = `M ${startX} ${startY} V ${middleY - radius} Q ${startX} ${middleY} ${startX - radius} ${middleY} H ${endX + radius} Q ${endX} ${middleY} ${endX} ${middleY + radius} V ${endY}`;
       if (route === previousPath) return;
@@ -60,13 +72,13 @@ export function ServiceFiber({ children }: { children: ReactNode }) {
     const observer = new ResizeObserver(scheduleUpdate);
     [scene, firstCard, lastCard, badge, endpoint].forEach((element) => observer.observe(element));
     stackedCards.addEventListener("change", scheduleUpdate);
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
     update();
 
     return () => {
       observer.disconnect();
       stackedCards.removeEventListener("change", scheduleUpdate);
-      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
       cancelAnimationFrame(frame);
     };
   }, []);

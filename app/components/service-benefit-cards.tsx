@@ -50,36 +50,54 @@ export function ServiceBenefitCards() {
 
     const slots = Array.from(grid.querySelectorAll<HTMLElement>("[data-benefit-slot]"));
     const stacked = window.matchMedia("(width < 640px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const lastProgress: number[] = [];
+    let slotOffsets: number[] | undefined;
     let frame = 0;
 
     function update() {
       frame = 0;
+      if (!grid || reducedMotion.matches) return;
+
       const viewport = document.documentElement.clientHeight;
       const remainingScroll = document.documentElement.scrollHeight - viewport - window.scrollY;
+      const gridTop = grid.getBoundingClientRect().top;
+      const offsets = slotOffsets ??= slots.map((slot) => slot.getBoundingClientRect().top - gridTop);
+      const stagger = stacked.matches ? 0 : 84;
+
       slots.forEach((slot, index) => {
-        const { top } = slot.getBoundingClientRect();
-        const delay = stacked.matches ? 0 : (index % 2) * 84;
-        const start = viewport - delay;
+        const top = gridTop + offsets[index];
+        const start = viewport - (index % 2) * stagger;
         const end = Math.max(start - 172, top - remainingScroll + 4);
-        const progress = (start - top) / Math.max(1, start - end);
-        slot.style.setProperty("--benefit-progress", String(Math.max(0, Math.min(1, progress))));
+        const progress = Math.max(0, Math.min(1, (start - top) / Math.max(1, start - end)));
+        if (progress === lastProgress[index]) return;
+        lastProgress[index] = progress;
+        slot.style.setProperty("--benefit-progress", String(progress));
       });
     }
 
     function scheduleUpdate() {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(update);
     }
 
-    const observer = new ResizeObserver(scheduleUpdate);
+    function refreshLayout() {
+      slotOffsets = undefined;
+      scheduleUpdate();
+    }
+
+    const observer = new ResizeObserver(refreshLayout);
     observer.observe(grid);
+    slots.forEach((slot) => observer.observe(slot));
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", refreshLayout);
+    reducedMotion.addEventListener("change", refreshLayout);
     update();
 
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", refreshLayout);
+      reducedMotion.removeEventListener("change", refreshLayout);
       cancelAnimationFrame(frame);
     };
   }, []);
