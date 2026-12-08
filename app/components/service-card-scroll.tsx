@@ -7,6 +7,10 @@ function clampProgress(progress: number) {
   return Math.max(0, Math.min(progress, 1));
 }
 
+function easeProgress(progress: number) {
+  return progress * progress * (3 - 2 * progress);
+}
+
 export function ServiceCardScroll({ children }: { children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -61,10 +65,17 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
 
       if (gridStyle.position === "sticky") {
         const pinTop = parseFloat(gridStyle.top);
-        const travel = track.offsetHeight - grid.offsetHeight;
+        const stageHeight = grid.offsetHeight;
+        const travel = track.offsetHeight - stageHeight;
         const lead = 150;
-        const sequence = ((pinTop - trackTop + lead) / (travel * 0.84 + lead)) * slots.length;
-        slots.forEach((slot, index) => setProgress(slot, clampProgress(sequence - index)));
+        const overlap = 0.16;
+        const sequenceLength = 1 + (slots.length - 1) * (1 - overlap);
+        const sequence = ((pinTop - trackTop + lead) / (travel * 0.84 + lead)) * sequenceLength;
+        slots.forEach((slot, index) => {
+          const progress = clampProgress(sequence - index * (1 - overlap));
+          slot.style.setProperty("--card-entry-distance", `${stageHeight - slot.offsetTop + 1}px`);
+          setProgress(slot, easeProgress(progress));
+        });
       } else {
         const columns = gridStyle.gridTemplateColumns.split(" ").length;
         slots.forEach((slot, index) => {
@@ -84,7 +95,8 @@ export function ServiceCardScroll({ children }: { children: ReactNode }) {
           // Settle before the bottom of the page, including on short viewports.
           const end = Math.max(viewport * 0.48 - stagger, latestEnd);
           const start = Math.max(end + 140, viewport * 0.94 - stagger);
-          setProgress(slot, clampProgress((start - top) / (start - end)));
+          const progress = clampProgress((start - top) / (start - end));
+          setProgress(slot, columns === 3 ? easeProgress(progress) : progress);
         });
       }
 
