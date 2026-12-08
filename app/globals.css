@@ -113,11 +113,11 @@ body {
   background-color: var(--background);
   background-image:
     url("/assets/page-grain.svg"),
-    linear-gradient(0deg, #ffffff0a, #ffffff0a),
+    linear-gradient(0deg, #ffffff05, #ffffff05),
     linear-gradient(
       270deg,
-      #0a0a0a 0%, #0f0f0f 10%, #141414 20%, #1a1a1a 30%, #1f1f1f 40%,
-      #242424 50%, #1f1f1f 60%, #1a1a1a 70%, #141414 80%, #0f0f0f 89.9%, #0a0a0a 100%
+      #0a0a0a 0%, #0e0e0e 10%, #121212 20%, #161616 30%, #1a1a1a 40%,
+      #1e1e1e 50%, #1a1a1a 60%, #161616 70%, #121212 80%, #0e0e0e 89.9%, #0a0a0a 100%
     );
   background-blend-mode: overlay, normal, normal;
   color: var(--foreground);
