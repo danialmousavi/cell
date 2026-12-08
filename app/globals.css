@@ -90,7 +90,7 @@
 
 :root {
   color-scheme: dark;
-  --background: #0a0a0a;
+  --background: #060606;
   --foreground: #ffffff;
   --brand: #fe5000;
 }
@@ -113,11 +113,11 @@ body {
   background-color: var(--background);
   background-image:
     url("/assets/page-grain.svg"),
-    linear-gradient(0deg, #ffffff05, #ffffff05),
+    linear-gradient(0deg, #ffffff02, #ffffff02),
     linear-gradient(
       270deg,
-      #0a0a0a 0%, #0e0e0e 10%, #121212 20%, #161616 30%, #1a1a1a 40%,
-      #1e1e1e 50%, #1a1a1a 60%, #161616 70%, #121212 80%, #0e0e0e 89.9%, #0a0a0a 100%
+      var(--background) 0%, #080808 10%, #0b0b0b 20%, #0e0e0e 30%, #111111 40%,
+      #141414 50%, #111111 60%, #0e0e0e 70%, #0b0b0b 80%, #080808 89.9%, var(--background) 100%
     );
   background-blend-mode: overlay, normal, normal;
   color: var(--foreground);

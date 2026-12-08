@@ -59,7 +59,7 @@
   }
 
   .footer:not(:has(.artwork[data-desktop-ready="true"])) {
-    --footer-glow: radial-gradient(ellipse 75% 75% at 50% 110%, #727272, #1a1a1a88 52%, transparent 100%);
+    --footer-glow: radial-gradient(ellipse 75% 75% at 50% 110%, #4c4c4c, #1a1a1a88 52%, transparent 100%);
   }
 
   .artwork {
@@ -135,7 +135,7 @@
 
 @media (width < 900px) {
   .footer {
-    --footer-glow: radial-gradient(ellipse 75% 55% at 50% 108%, #727272, #1a1a1a88 52%, transparent 100%);
+    --footer-glow: radial-gradient(ellipse 75% 55% at 50% 108%, #4c4c4c, #1a1a1a88 52%, transparent 100%);
     display: grid;
     gap: 28px;
     padding: 32px clamp(16px, 5vw, 40px);

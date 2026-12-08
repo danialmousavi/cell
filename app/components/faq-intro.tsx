@@ -19,8 +19,8 @@ export function FaqIntro() {
           className={styles.number}
           src="/assets/Subtitle.svg"
           alt="۰۹۹۹۷"
-          width={813}
-          height={309}
+          width={1034}
+          height={355}
         />
       </div>
       <div className={styles.marker}>
