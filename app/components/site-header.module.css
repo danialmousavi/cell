@@ -178,9 +178,16 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
   .headerInner {
     justify-content: space-between;
+    gap: 12px;
+    padding-inline: clamp(4px, 1.5vw, 16px);
+  }
+
+  .logoLink,
+  .logoLink img {
+    width: clamp(44px, 7vw, 50px);
   }
 
   .desktopNav,
@@ -190,9 +197,15 @@
 
   .mobileActions {
     display: flex;
+    gap: 8px;
   }
 
   .mobileBusinessLink {
+    height: 44px;
+    padding-inline: clamp(11px, 3vw, 17px);
+    border: 1px solid #fe500040;
+    border-radius: 12px;
+    background: #fe500019;
     font-size: clamp(12px, 1.6vw, 14px);
   }
 
@@ -200,11 +213,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #242424;
-    border-radius: 10px;
-    background: #191919;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ffffff29;
+    border-radius: 12px;
+    background: #ffffff0a;
     color: #fff;
     cursor: pointer;
     list-style: none;
@@ -212,6 +225,11 @@
 
   .menuToggle::-webkit-details-marker {
     display: none;
+  }
+
+  .mobileMenu[open] .menuToggle {
+    border-color: #fe500066;
+    color: var(--brand);
   }
 
   .closeIcon,
@@ -225,17 +243,19 @@
 
   .mobilePanel {
     position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 14px 20px 18px;
-    border: 1px solid #242424;
-    border-top: 0;
-    border-radius: 0 0 14px 14px;
-    background: #0c0c0c;
-    box-shadow: 0 18px 28px #0009;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    display: grid;
+    gap: 4px;
+    width: min(100%, 360px);
+    max-height: calc(100dvh - 90px);
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid #ffffff26;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #ffffff0c, transparent 65%), #141414f5;
+    box-shadow: 0 16px 40px #0008;
+    backdrop-filter: blur(12px);
   }
 
   .mobileNavLink,
@@ -244,33 +264,55 @@
     align-items: center;
     justify-content: space-between;
     min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 10px;
     color: #e8e8e8;
     font-size: clamp(14px, 1.85vw, 16px);
   }
 
-  .mobileNavLink + .mobileNavLink {
-    border-top: 1px solid #1b1b1b;
+  .mobileNavLink:hover,
+  .mobileNavLink:focus-visible {
+    background: #ffffff0d;
+  }
+
+  .mobileChevron {
+    flex: none;
+    color: #a3a3a3;
   }
 
   .mobileLoginLink {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 8px;
-    margin-top: 8px;
-    border-top: 1px solid #242424;
+    margin-top: 4px;
+    border: 1px solid #ffffff22;
+    background: #ffffff0d;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .menuToggle:focus-visible,
+  .mobilePanel a:focus-visible,
+  .mobileBusinessLink:focus-visible {
+    outline: 1px solid var(--brand);
+    outline-offset: -2px;
   }
 }
 
 @media (max-width: 480px) {
   .header {
-    height: 64px;
+    height: 66px;
   }
+}
 
-  .headerInner {
-    padding-inline: 16px;
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  .mobileMenu[open] .mobilePanel {
+    animation: menu-enter 180ms ease-out both;
   }
+}
 
-  .logoLink,
-  .logoLink img {
-    width: 40px;
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    translate: 0 -5px;
   }
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronLeft, Menu, X } from "lucide-react";
 import styles from "./site-header.module.css";
 
 const navItems = [
@@ -66,9 +66,7 @@ export function SiteHeader() {
               {navItems.map((item) => (
                 <Link className={styles.mobileNavLink} href={item.href} key={item.href}>
                   <span>{item.label}</span>
-                  {item.chevron && (
-                    <Image src="/assets/elements%20(2).svg" alt="" width={12} height={7} />
-                  )}
+                  <ChevronLeft className={styles.mobileChevron} size={16} aria-hidden="true" />
                 </Link>
               ))}
               <Link className={styles.mobileLoginLink} href="/login">
